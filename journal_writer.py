@@ -47,6 +47,9 @@ def render(doctree, config):
             doctree.result.append(output_journal_header3(di))
         elif di.type == const.HEADER4:
             doctree.result.append(output_journal_header4(di))
+        elif flag == 's':
+            # skip every non-header item in a section marked as secret
+            continue
         elif di.type == const.PARAGRAPH:
             doctree.result.append(output_journal_paragraph(di))
         elif di.type == const.CODE:
