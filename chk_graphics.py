@@ -19,7 +19,7 @@ def parse_latex_log(file):
             overfull = False
             while True:
                 l = lines[i]
-                m = re.match('(^<|^ |^\[|^\]|^$|^Overfull)', l)
+                m = re.match(r'(^<|^ |^\[|^\]|^$|^Overfull)', l)
                 if m:
                     i += 1
                     if m.group(1) == 'Overfull':

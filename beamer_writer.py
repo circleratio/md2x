@@ -25,7 +25,7 @@ class TwoPanes:
         self.type2 = 't'
 
     def set_options(self, s):
-        m = re.match('([0-9\.]+),([0-9\.]+),([tf]{2})', s)
+        m = re.match(r'([0-9\.]+),([0-9\.]+),([tf]{2})', s)
         if m:
             self.w1 = m.group(1)
             self.w2 = m.group(2)
@@ -256,9 +256,9 @@ def output_beamer_code(di):
     return(buf)
 
 def parse_opt(opts, str):
-    list = re.split(',\s*', str)
+    list = re.split(r',\s*', str)
     for s in list:
-        m = re.match('(.*)\s*=\s*(.*)', s)
+        m = re.match(r'(.*)\s*=\s*(.*)', s)
         if m:
             k = m.group(1)
             v = m.group(2)
@@ -299,7 +299,7 @@ def output_beamer_special(di):
         }
         parse_opt(opts, opt)
         for s in di.content[1:]:
-            args.append(re.sub('^ *\* *', '', s))
+            args.append(re.sub(r'^ *\* *', '', s))
         size = [0, 0, opts['w'], opts['h']]
         mf.generatePDFFigure(1, size, args, tmpfile)
         buf += '\\begin{center}\n\\includegraphics'
@@ -363,7 +363,7 @@ def output_beamer_quote(di, config):
     
     buf = ''
     buf += '\\begin{centering}'
-    buf += '\\begin{beamercolorbox}[wd=' + wd + '\paperwidth, sep=2pt, rounded=true, shadow=true]{QuoteBox}\n'
+    buf += '\\begin{beamercolorbox}[wd=' + wd + '\\paperwidth, sep=2pt, rounded=true, shadow=true]{QuoteBox}\n'
     for l in quote_list:
         l = l.replace('> ', '')
         buf += l + '\\par\n'

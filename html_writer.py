@@ -151,9 +151,9 @@ def output_html_paragraph(di):
     return('<p>\n' + text + '\n</p>\n')
 
 def strip_vertical_bar(s):
-    s = re.sub('^\| *', '', s)
-    s = re.sub(' *\|$', '', s)
-    s = re.sub(' *\| *', '|', s)
+    s = re.sub(r'^\| *', '', s)
+    s = re.sub(r' *\|$', '', s)
+    s = re.sub(r' *\| *', '|', s)
     return(s.split('|'))
 
 def output_html_table(di):

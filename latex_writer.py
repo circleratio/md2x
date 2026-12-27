@@ -166,7 +166,7 @@ def latex_itemize_regular(items, config):
         if depth < prev_depth:
             for i in range(prev_depth - depth):
                 buf +=  '\\end{itemize}\n'
-        buf += '\item ' + s + '\n'
+        buf += r'\item ' + s + '\n'
         prev_depth = depth
         
     for i in (range(depth + 1)):
@@ -253,7 +253,7 @@ def output_latex_enumerate(di, config):
                 for i in range(tab_prev - tab):
                     buf += '\\end{enumerate}\n'
                     depth -= 1
-        buf += '\item ' + format_text(l, config) + '\n'
+        buf += r'\item ' + format_text(l, config) + '\n'
         tab_prev = tab
     for i in (range(depth + 1)):
         buf += '\\end{enumerate}\n'
@@ -356,12 +356,12 @@ def format_text(text, config):
     return text
 
 def escape_latex_directive(text):
-    text = text.replace('&', '\&')
+    text = text.replace('&', r'\&')
     return(text)
 
 def url_quote(url):
-    url = url.replace('_', '\_')
-    url = url.replace('%', '\%')
+    url = url.replace('_', r'\_')
+    url = url.replace('%', r'\%')
     return(url)
 
 def output_latex_paragraph(di, config):
@@ -378,9 +378,9 @@ def output_latex_quote(di, config):
     return(buf)
 
 def strip_vertical_bar(s):
-    s = re.sub('^\| *', '', s)
-    s = re.sub(' *\|$', '', s)
-    s = re.sub(' *\| *', '|', s)
+    s = re.sub(r'^\| *', '', s)
+    s = re.sub(r' *\|$', '', s)
+    s = re.sub(r' *\| *', '|', s)
     return(s.split('|'))
 
 def output_latex_table(di):

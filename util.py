@@ -46,7 +46,7 @@ def preprocess(md_text_list, cflags, config):
     result = []
     #print(args)
     while i < len(md_text_list):
-        m = re.match('^#include *(\S+)', md_text_list[i])
+        m = re.match(r'^#include *(\S+)', md_text_list[i])
         if m:
             #print('include: ' + m.group(1))
             result.extend(read_external_file(m.group(1), config))

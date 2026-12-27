@@ -26,7 +26,7 @@ def convert_pdf(pptx_file):
 
 def main(files):
     for f in files:
-        m = re.search('\.pptx$', f)
+        m = re.search(r'\.pptx$', f)
         if m:
             convert_pdf(f)
     return 0
