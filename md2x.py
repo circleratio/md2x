@@ -191,8 +191,8 @@ def parse_body(content):
             i += 1
             continue
 
-        if (re.match(r'^ *[\*\-]', content[i])):
-            while i < len(content) and re.match(r'^ *[\*\-]', content[i]):
+        if (re.match(r'^ *[*-]( |$)', content[i])):
+            while i < len(content) and re.match(r'^ *[*-]( |$)', content[i]):
                 buf.append(content[i])
                 if args.verbose:
                     print('itemize: ' + content[i], file=sys.stderr)
@@ -231,7 +231,7 @@ def parse_body(content):
             buf = []
             continue
 
-        delimiter = r'(^```)|(^ *\*)|(^ *[0-9]+\.)|(^> .*)|(^\|.*)'
+        delimiter = r'(^```)|(^ *[*-]( |$))|(^ *[0-9]+\.)|(^> .*)|(^\|.*)'
         while i < len(content) and (content[i] != '' and not re.match(delimiter, content[i])):
             str = str + content[i]
             i += 1
