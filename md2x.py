@@ -155,7 +155,7 @@ def parse_body(content):
             i += 1
             continue
                 
-        m = re.match('^([\* ]{3})|([- ]{3})', content[i])
+        m = re.match(r'^([\* ]{3})|([- ]{3})', content[i])
         if m:
             children.append(DocItem(const.HR, ''))
             i += 1
@@ -191,8 +191,8 @@ def parse_body(content):
             i += 1
             continue
 
-        if (re.match('^ *[\*\-]', content[i])):
-            while i < len(content) and re.match('^ *[\*\-]', content[i]):
+        if (re.match(r'^ *[\*\-]', content[i])):
+            while i < len(content) and re.match(r'^ *[\*\-]', content[i]):
                 buf.append(content[i])
                 if args.verbose:
                     print('itemize: ' + content[i], file=sys.stderr)
@@ -201,8 +201,8 @@ def parse_body(content):
             buf = []
             continue
 
-        if (re.match('^ *[0-9]+\.', content[i])):
-            while i < len(content) and re.match('^ *[0-9]+\.', content[i]):
+        if (re.match(r'^ *[0-9]+\.', content[i])):
+            while i < len(content) and re.match(r'^ *[0-9]+\.', content[i]):
                 buf.append(content[i])
                 if args.verbose:
                     print('enum: ' + content[i], file=sys.stderr)
@@ -221,8 +221,8 @@ def parse_body(content):
             buf = []
             continue
 
-        if (re.match('^\|.*', content[i])):
-            while i < len(content) and re.match('^\|.*', content[i]):
+        if (re.match(r'^\|.*', content[i])):
+            while i < len(content) and re.match(r'^\|.*', content[i]):
                 buf.append(content[i])
                 if args.verbose:
                     print('table: ' + content[i], file=sys.stderr)
