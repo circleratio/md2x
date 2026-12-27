@@ -155,7 +155,7 @@ def parse_body(content):
             i += 1
             continue
                 
-        m = re.match(r'^([\* ]{3})|([- ]{3})', content[i])
+        m = re.match(r'^ {0,3}([*-])( *\1){2,} *$', content[i])
         if m:
             children.append(DocItem(const.HR, ''))
             i += 1
