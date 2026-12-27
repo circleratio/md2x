@@ -25,6 +25,8 @@ def render(doctree, config):
             body += output_text_asis(di) + '\n'
         elif di.type == const.ENUM:
             body += output_text_asis(di) + '\n'
+        elif di.type == const.HR:
+            body += '-' * 35 + '\n\n'
         else:
             print(f'Warning: Unknown DocItem: {di.type}', file=sys.stderr)
     doctree.result.append(body)

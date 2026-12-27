@@ -29,6 +29,8 @@ def render(doctree, config):
             doctree.result.append(output_html_enumerate(di))
         elif di.type == const.TABLE:
             doctree.result.append(output_html_table(di))
+        elif di.type == const.HR:
+            doctree.result.append('<hr>\n')
         else:
             print('Warning: Unknown DocItem: ' + str(di.type), file=sys.stderr)
     if config['html.compose_html'] == 'true':

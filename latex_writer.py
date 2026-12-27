@@ -66,6 +66,8 @@ def render(doctree, config):
             body += output_latex_enumerate(di, config)
         elif di.type == const.TABLE:
             body += output_latex_table(di)
+        elif di.type == const.HR:
+            body += '\\noindent\\rule{\\linewidth}{0.4pt}\n\n'
         else:
             print('Warning: Unknown DocItem: ' + str(di.type), file=sys.stderr)
     buf = buf.replace('<% document_body %>', body)

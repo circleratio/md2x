@@ -55,6 +55,8 @@ def render(doctree, config):
             doctree.result.append(output_journal_itemize(di))
         elif di.type == const.ENUM:
             doctree.result.append(output_journal_enumerate(di))
+        elif di.type == const.HR:
+            doctree.result.append('<hr>\n')
         else:
             print('Warning: Unknown DocItem: ' + str(di.type), file=sys.stderr)
 
