@@ -2,6 +2,9 @@
 # -*- coding: utf-8 -*-
 
 CONFIG_FILE = 'config.json'
+HR_PATTERN = r'^ {0,3}([*-])( *\1){2,} *$'
+ITEMIZE_PATTERN = r'^ *[*-](\s|$)'
+ENUM_PATTERN = r'^ *[0-9]+\.(\s|$)'
 
 import argparse
 import codecs
@@ -155,7 +158,7 @@ def parse_body(content):
             i += 1
             continue
                 
-        m = re.match(r'^ {0,3}([*-])( *\1){2,} *$', content[i])
+        m = re.match(HR_PATTERN, content[i])
         if m:
             children.append(DocItem(const.HR, ''))
             i += 1
@@ -191,8 +194,8 @@ def parse_body(content):
             i += 1
             continue
 
-        if (re.match(r'^ *[*-]( |$)', content[i])):
-            while i < len(content) and re.match(r'^ *[*-]( |$)', content[i]):
+        if (re.match(ITEMIZE_PATTERN, content[i])):
+            while i < len(content) and re.match(ITEMIZE_PATTERN, content[i]):
                 buf.append(content[i])
                 if args.verbose:
                     print('itemize: ' + content[i], file=sys.stderr)
@@ -201,8 +204,8 @@ def parse_body(content):
             buf = []
             continue
 
-        if (re.match(r'^ *[0-9]+\.( |$)', content[i])):
-            while i < len(content) and re.match(r'^ *[0-9]+\.( |$)', content[i]):
+        if (re.match(ENUM_PATTERN, content[i])):
+            while i < len(content) and re.match(ENUM_PATTERN, content[i]):
                 buf.append(content[i])
                 if args.verbose:
                     print('enum: ' + content[i], file=sys.stderr)
@@ -231,7 +234,8 @@ def parse_body(content):
             buf = []
             continue
 
-        delimiter = r'(^```)|(^ *[*-]( |$))|(^ *[0-9]+\.( |$))|(^> .*)|(^\|.*)'
+        # HR_PATTERN has a backreference to its first group, so it must come first
+        delimiter = '|'.join([HR_PATTERN, ITEMIZE_PATTERN, ENUM_PATTERN, r'^```', r'^> .*', r'^\|.*'])
         while i < len(content) and (content[i] != '' and not re.match(delimiter, content[i])):
             str = str + content[i]
             i += 1
