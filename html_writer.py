@@ -38,16 +38,16 @@ def render(doctree, config):
         doctree.result.append('</body>\n</html>\n')
 
 def output_html_header1(di):
-    return('<h2>' + di.content + '</h1>\n')
+    return('<h2>' + di.content + '</h2>\n')
     
 def output_html_header2(di):
-    return('<h3>' + di.content + '</h2>\n')
+    return('<h3>' + di.content + '</h3>\n')
     
 def output_html_header3(di):
-    return('<h4>' + di.content + '</h3>\n')
+    return('<h4>' + di.content + '</h4>\n')
     
 def output_html_header4(di):
-    return('<h5>' + di.content + '</h4>\n')
+    return('<h5>' + di.content + '</h5>\n')
     
 def output_html_code(di):
     buf = ''
