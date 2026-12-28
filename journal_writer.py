@@ -7,14 +7,17 @@ import html_writer
 
 p_counter = 1
 p_in_section_counter = 1
-flag = ''
+# level of the header that started the current secret section (0: not secret)
+secret_level = 0
 id_base = ''
 file_base = ''
 
 def render(doctree, config):
     global id_base
     global file_base
+    global secret_level
     doctree.result = []
+    secret_level = 0
     
     m = re.match(r'([0-9]+)[./]([0-9]+)[./]([0-9]+)', config['date'])
     if m:
@@ -47,7 +50,7 @@ def render(doctree, config):
             doctree.result.append(output_journal_header3(di))
         elif di.type == const.HEADER4:
             doctree.result.append(output_journal_header4(di))
-        elif flag == 's':
+        elif secret_level > 0:
             # skip every non-header item in a section marked as secret
             continue
         elif di.type == const.PARAGRAPH:
@@ -63,33 +66,38 @@ def render(doctree, config):
         else:
             print('Warning: Unknown DocItem: ' + str(di.type), file=sys.stderr)
 
-def parse_flag(str):
-    m = re.search('{(.*)}', str)
-    if m:
-        return(m.group(1))
-    return ''
-    
+def parse_flags(str):
+    flags = [f.strip().lower() for f in re.findall(r'{([^}]*)}', str)]
+    for f in flags:
+        if f != 's':
+            print('Warning: Unknown flag {' + f + '} in header: ' + str, file=sys.stderr)
+    return flags
+
+def update_secret(di, level):
+    # A secret section lasts until a header of the same or a higher level.
+    global secret_level
+    flags = parse_flags(di.content)
+    if secret_level > 0 and level > secret_level:
+        return
+    secret_level = level if 's' in flags else 0
+
 def output_journal_header1(di):
     global p_in_section_counter
-    global flag
     
     p_in_section_counter = 1
-    flag = parse_flag(di.content)
+    update_secret(di, 1)
     return ''
     
 def output_journal_header2(di):
-    global flag
-    flag = parse_flag(di.content)
+    update_secret(di, 2)
     return ''
     
 def output_journal_header3(di):
-    global flag
-    flag = parse_flag(di.content)
+    update_secret(di, 3)
     return ''
     
 def output_journal_header4(di):
-    global flag
-    flag = parse_flag(di.content)
+    update_secret(di, 4)
     return ''
     
 def output_journal_code(di):
@@ -106,13 +114,9 @@ def output_journal_enumerate(di):
     return(html_writer.output_html_enumerate(di))
 
 def output_journal_paragraph(di):
-    global flag
     global p_counter
     global p_in_section_counter
     buf = ''
-
-    if flag == 's':
-        return ''
 
     text = di.content
     

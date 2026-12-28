@@ -5,6 +5,7 @@ CONFIG_FILE = 'config.json'
 HR_PATTERN = r'^ {0,3}([*-])( *\1){2,} *$'
 ITEMIZE_PATTERN = r'^ *[*-](\s|$)'
 ENUM_PATTERN = r'^ *[0-9]+\.(\s|$)'
+HEADER_PATTERN = r'^#$|^#{1,4} +'
 
 import argparse
 import codecs
@@ -58,6 +59,10 @@ class DocTree:
             f.write(''.join(self.result))
                 
     def print(self):
+        # LaTeX and Beamer writers store the result as a single string
+        if isinstance(self.result, str):
+            print(self.result)
+            return
         for l in self.result:
             print(l)
             
@@ -235,7 +240,7 @@ def parse_body(content):
             continue
 
         # HR_PATTERN has a backreference to its first group, so it must come first
-        delimiter = '|'.join([HR_PATTERN, ITEMIZE_PATTERN, ENUM_PATTERN, r'^```', r'^> .*', r'^\|.*'])
+        delimiter = '|'.join([HR_PATTERN, HEADER_PATTERN, ITEMIZE_PATTERN, ENUM_PATTERN, r'^```', r'^> .*', r'^\|.*'])
         while i < len(content) and (content[i] != '' and not re.match(delimiter, content[i])):
             str = str + content[i]
             i += 1
@@ -359,8 +364,20 @@ if len(args.inputFile) == 0:
     md_text_list = sys.stdin.readlines()
     md_text_list = [line.rstrip() for line in md_text_list]
     doctree = parse_markdown(md_text_list)
-    html_writer.render(doctree, config)
-    doctree.print()
+    writers = []
+    if args.text:
+        writers.append(text_writer)
+    if args.html:
+        writers.append(html_writer)
+    if args.journal:
+        writers.append(journal_writer)
+    if args.latex:
+        writers.append(latex_writer)
+    if args.beamer:
+        writers.append(beamer_writer)
+    for writer in writers or [html_writer]:
+        writer.render(doctree, config)
+        doctree.print()
     exit(0)
     
 for file in args.inputFile:
