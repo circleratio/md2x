@@ -64,7 +64,8 @@ class TwoPanes:
         return s
         
     def get_h3_close(self):
-        if self.status != 3:
+        # close the columns even if the separator (horizontal rule) is missing
+        if self.status not in (2, 3):
             return ''
         s = '\\end{column}\n\\end{columns}\n'
         self.status = 0
@@ -121,6 +122,8 @@ def render(doctree, config):
             body = body + output_beamer_header2(di, twopanes)
         elif di.type == const.HEADER3:
             fragile = find_code_block(idx + 1, doctree.body)
+            # close the previous panes before activate() resets the status
+            body = body + twopanes.get_h3_close()
             s = di.content
             m = re.match('^(.+) *{2panes: *(.+)}', s)
             if m:
@@ -151,14 +154,15 @@ def render(doctree, config):
         idx = idx + 1
 
     if frame_opened:
-        body = body + '\\end{frame}\n\n'
+        body = body + twopanes.get_h3_close()
+        body = body + '\\end{frame}\n}\n\n'
         frame_opened = False
 
     buf = buf.replace('<% document_body %>', body)
     doctree.result = buf
 
 def output_beamer_hr(di, twopanes):
-    if twopanes.active:
+    if twopanes.active():
         s = twopanes.get_hr()
     else:
         s = '\\rule[1mm]{7.5cm}{0.5mm}\\\\\n'
@@ -182,7 +186,7 @@ def output_beamer_header1(di, twopanes, config):
     buf = ''
     if frame_opened:
         buf += twopanes.get_h3_close()
-        buf = '\\end{frame}\n}\n'
+        buf += '\\end{frame}\n}\n'
         frame_opened = False
     if di.content == 'title':
         buf += '{\n'
@@ -216,7 +220,7 @@ def output_beamer_header2(di, twopanes):
     buf = ''
     if frame_opened:
         buf += twopanes.get_h3_close()
-        buf = '\\end{frame}\n}\n'
+        buf += '\\end{frame}\n}\n'
         frame_opened = False
         
     buf += '\\subsection{' + di.content + '}\n'
