@@ -200,7 +200,7 @@ def parse_body(content):
             continue
 
         if (re.match(ITEMIZE_PATTERN, content[i])):
-            while i < len(content) and re.match(ITEMIZE_PATTERN, content[i]):
+            while i < len(content) and re.match(ITEMIZE_PATTERN, content[i]) and not re.match(HR_PATTERN, content[i]):
                 buf.append(content[i])
                 if args.verbose:
                     print('itemize: ' + content[i], file=sys.stderr)
