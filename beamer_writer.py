@@ -162,10 +162,14 @@ def render(doctree, config):
     doctree.result = buf
 
 def output_beamer_hr(di, twopanes):
+    # nothing can be typeset outside a frame
+    if not frame_opened:
+        return ''
     if twopanes.active():
         s = twopanes.get_hr()
     else:
-        s = '\\rule[1mm]{7.5cm}{0.5mm}\\\\\n'
+        # end with a paragraph break; \\ would take a following '[' or '*' as its argument
+        s = '\\noindent\\rule[1mm]{7.5cm}{0.5mm}\n\n'
     return s
     
 def find_code_block(idx, body):
